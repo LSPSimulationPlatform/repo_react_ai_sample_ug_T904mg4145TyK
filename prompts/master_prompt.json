@@ -1,0 +1,120 @@
+{
+  "projectName": "AI-Powered Appointment Scheduling SaaS",
+  "projectDescription": "A web-based SaaS application that allows small businesses and independent professionals to manage appointments, accept bookings, and automate scheduling using AI-enhanced workflows. The system includes calendar views, appointment management, service management, user onboarding, and subscription-based monetization.",
+  "businessGoals": [
+    "Enable service providers to manage appointments efficiently",
+    "Allow customers to easily book available time slots",
+    "Automate scheduling decisions using AI logic",
+    "Provide a clean and intuitive UI based on Canvas-Driven Architecture",
+    "Use AI prompting to generate 80% of the frontend structure and UI logic",
+    "Implement a scalable subscription model with free trial and monthly pricing"
+  ],
+  "targetUsers": [
+    "Small service-based businesses",
+    "Salons, dentists, clinics",
+    "Freelancers (trainers, consultants, barbers)",
+    "End-users booking appointments"
+  ],
+  "coreFeatures": [
+    "User authentication (login, register)",
+    "Calendar overview",
+    "Appointment list and CRUD actions",
+    "Create / Edit appointment modal or page",
+    "AI-assisted scheduling suggestions",
+    "Business settings and user profile",
+    "Subscription management (monthly plan + free trial)"
+  ],
+  "appCanvases": [
+    {
+      "name": "LoginCanvas",
+      "route": "/login",
+      "description": "Authentication canvas where users sign in to their account."
+    },
+    {
+      "name": "OnboardingCanvas",
+      "route": "/onboarding",
+      "description": "Initial onboarding for new business accounts to configure basic profile and service availability."
+    },
+    {
+      "name": "DashboardCanvas",
+      "route": "/dashboard",
+      "description": "User dashboard showing quick stats, shortcuts and overview panels."
+    },
+    {
+      "name": "CalendarCanvas",
+      "route": "/calendar",
+      "description": "Displays the appointment schedule in calendar format. Allows switching between day/week/month views."
+    },
+    {
+      "name": "AppointmentsCanvas",
+      "route": "/appointments",
+      "description": "List of all appointments, with filtering and quick actions."
+    },
+    {
+      "name": "CreateAppointmentCanvas",
+      "route": "/appointments/create",
+      "description": "Form for creating a new appointment using user-selected times or AI-suggested availability."
+    },
+    {
+      "name": "SettingsCanvas",
+      "route": "/settings",
+      "description": "Business profile, working hours, subscription plan management."
+    }
+  ],
+  "componentBlueprint": [
+    "Button",
+    "Navbar",
+    "Sidebar",
+    "InputField",
+    "CalendarGrid",
+    "AppointmentCard",
+    "Modal",
+    "Loader",
+    "EmptyState",
+    "ProtectedRoute"
+  ],
+  "dataModels": [
+    {
+      "name": "User",
+      "fields": ["id", "name", "email", "role", "subscriptionStatus", "trialEndsAt"]
+    },
+    {
+      "name": "Appointment",
+      "fields": ["id", "customerName", "serviceName", "startTime", "endTime", "notes", "status"]
+    },
+    {
+      "name": "BusinessSettings",
+      "fields": ["workingHours", "services", "timezone"]
+    }
+  ],
+  "routes": [
+    "/login",
+    "/onboarding",
+    "/dashboard",
+    "/calendar",
+    "/appointments",
+    "/appointments/create",
+    "/settings"
+  ],
+  "tasksForAI": [
+    "Generate full React component structure based on CDA.",
+    "Generate pages in /pages mapped to canvases.",
+    "Generate UI components using TailwindCSS.",
+    "Implement Redux Toolkit store with slices for user, appointments and settings.",
+    "Generate mock JSON data in /data folder.",
+    "Create protected routes and basic session handling logic.",
+    "Generate calendar layout and appointment interactions.",
+    "Use clean, modular file structure and readable component hierarchy."
+  ],
+  "techStack": {
+    "frontend": "React + Vite",
+    "stateManagement": "Redux Toolkit",
+    "styling": "TailwindCSS",
+    "otherLibraries": [
+      "react-router-dom",
+      "date-fns",
+      "reduxjs/toolkit",
+      "react-redux"
+    ]
+  }
+}
